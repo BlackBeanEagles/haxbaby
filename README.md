@@ -2,7 +2,7 @@
 
 A Cute-world entry for haX.baby's 404 Hackathon, built on 29 November 2026 after kickoff.
 
-The internet's misplaced things are filed by Pip, a ghost archivist with a soft spot for lost humans. A missing page becomes a warm filing office: open three drawers, discover their stories, stamp something as found, and leave a note for your future self. Home and search are always available without playing.
+The internet's misplaced things are filed by Pip, a ghost archivist with a soft spot for lost humans. A missing page becomes a warm filing office: reunite a striped sock, grow a someday, and open a letter from Pip. Stamp all three discoveries to earn an illustrated SVG visitor receipt. Progress and personal notes stay in the current browser. Home and search are always available without playing.
 
 ## Run
 
@@ -22,7 +22,7 @@ Verify the deployed host with both `curl -I https://YOUR_HOST/ghost` and `curl -
 
 All three illustrated drawers are labelled buttons. Tab to them, press Enter or Space, and stamp a find. Native modal dialog semantics contain keyboard focus; Escape closes the file. Home does not depend on browsing history. Search covers the three real site routes. A character-distance heuristic suggests a real route from a broken URL. Textareas are capped at 180 characters, rendered as text, and notes remain in localStorage on the current browser. Session-only return greetings do not track visitors across devices.
 
-All interaction starts silent. The site uses system fonts and original inline SVG artwork, with no external image or audio downloads. Focus indicators, visible labels, a skip link, responsive 360px layout, and reduced-motion support are included.
+Pip reacts when clicked, gently floats, and follows the pointer with its eyes. The sound toggle opts into short synthesized chimes; sound starts off. Press / to focus live local search. All interaction starts silent. The site uses system fonts and original inline SVG artwork, with no external image or audio downloads. Focus indicators, visible labels, a skip link, responsive 360px layout, and reduced-motion support are included.
 
 ## Stack and credits
 

@@ -1,2 +1,2 @@
-import Office from './office';
+import Office from './experience';
 export default function Home() { return <Office home />; }
