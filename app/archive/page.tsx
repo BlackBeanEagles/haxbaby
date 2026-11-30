@@ -1,45 +1,52 @@
+'use client';
+import { useTranslation } from '@/lib/office/locale';
 export default function Archive() {
+  const { t } = useTranslation();
   return (
     <main className="plain-page">
       <a className="eyebrow" href="/">
-        THE DEPARTMENT OF LOST PAGES
+        {t('THE DEPARTMENT OF LOST PAGES')}
       </a>
-      <p className="eyebrow">LOST PROPERTY · OPEN TO THE CURIOUS</p>
+      <p className="eyebrow">{t('LOST PROPERTY \u00B7 OPEN TO THE CURIOUS')}</p>
       <h1>
-        The things
+        {t('The things')}
         <br />
-        left <em>behind.</em>
+        {t('left')}
+        <em>{t('behind.')}</em>
       </h1>
-      <p>Every drawer has a story. These are a few of ours.</p>
+      <p>{t('Every drawer has a story. These are a few of ours.')}</p>
       <div className="archive-list">
         <article>
-          <span>PERSONAL EFFECTS</span>
-          <h2>A very important sock</h2>
+          <span>{t('PERSONAL EFFECTS')}</span>
+          <h2>{t('A very important sock')}</h2>
           <p>
-            Found under a hyperlink, Tuesday. Blue, probably. Its partner sends a postcard every
-            winter.
+            {t(
+              'Found under a hyperlink, Tuesday. Blue, probably. Its partner sends a postcard every winter.',
+            )}
           </p>
         </article>
         <article>
-          <span>UNFINISHED BUSINESS</span>
-          <h2>A perfectly good someday</h2>
+          <span>{t('UNFINISHED BUSINESS')}</span>
+          <h2>{t('A perfectly good someday')}</h2>
           <p>
-            Handed in by someone waiting for the right moment. Still warm. Please collect whenever
-            you’re ready.
+            {t(
+              'Handed in by someone waiting for the right moment. Still warm. Please collect whenever you\u2019re ready.',
+            )}
           </p>
         </article>
         <article>
-          <span>DIGITAL WANDERERS</span>
-          <h2>A page that wandered away</h2>
+          <span>{t('DIGITAL WANDERERS')}</span>
+          <h2>{t('A page that wandered away')}</h2>
           <p>
-            Last seen at an address that no longer exists. If you find it, tell it there is no
-            paperwork for coming back.
+            {t(
+              'Last seen at an address that no longer exists. If you find it, tell it there is no paperwork for coming back.',
+            )}
           </p>
-          <a href="/a-page-that-wandered-away">Visit its last known address</a>
+          <a href="/a-page-that-wandered-away">{t('Visit its last known address')}</a>
         </article>
       </div>
       <a className="primary-button" href="/">
-        Back to the front desk
+        {t('Back to the front desk')}
       </a>
     </main>
   );

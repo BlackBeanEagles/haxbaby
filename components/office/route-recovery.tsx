@@ -1,4 +1,5 @@
 'use client';
+import { useTranslation } from '@/lib/office/locale';
 import { useEffect, useRef, useState } from 'react';
 import { routes } from '@/lib/office/content';
 import { suggestRoute, searchRoutes } from '@/lib/office/routes';
@@ -11,6 +12,7 @@ export function RouteRecovery({
   path: string;
   dialogOpen: boolean;
 }) {
+  const { t } = useTranslation();
   const [query, setQuery] = useState('');
   const [searched, setSearched] = useState(false);
   const search = useRef<HTMLInputElement>(null);
@@ -37,15 +39,15 @@ export function RouteRecovery({
   }, [dialogOpen]);
   return (
     <>
-      {' '}
+      {t(' ')}
       <section className="recovery" aria-labelledby="recovery-heading">
         <div className="recovery-heading">
           <span className="folder-symbol" aria-hidden="true">
-            ⌕
+            {t('\u2315')}
           </span>
           <div>
-            <p className="eyebrow">LET’S RETRACE YOUR STEPS</p>
-            <h2 id="recovery-heading">Looking for something specific?</h2>
+            <p className="eyebrow">{t('LET\u2019S RETRACE YOUR STEPS')}</p>
+            <h2 id="recovery-heading">{t('Looking for something specific?')}</h2>
           </div>
         </div>
         <form
@@ -57,62 +59,73 @@ export function RouteRecovery({
           }}
         >
           <label className="sr-only" htmlFor="search">
-            Search this department
+            {t('Search this department')}
           </label>
           <input
             ref={search}
             id="search"
-            placeholder="A page, a place, a little direction…"
+            placeholder={t('A page, a place, a little direction\u2026')}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             autoComplete="off"
             aria-controls="route-results"
           />
-          <kbd aria-hidden="true">/</kbd>
-          <button type="submit" aria-label="Find a page">
-            Find it <span aria-hidden="true">⌕</span>
+          <kbd aria-hidden="true">{t('/')}</kbd>
+          <button type="submit" aria-label={t('Find a page')}>
+            {t('Find it')}
+            <span aria-hidden="true">{t('\u2315')}</span>
           </button>
         </form>
       </section>
-      {(searched || normalized) && (
-        <section id="route-results" className="search-results" aria-live="polite">
-          <div className="results-heading">
-            <h2>
-              {matches.length
-                ? 'A few places that do exist'
-                : 'No matching file. These places are still open.'}
-            </h2>
-            <button
-              onClick={() => {
-                setQuery('');
-                setSearched(false);
-                search.current?.focus();
-              }}
-              aria-label="Clear search"
-            >
-              Clear
-            </button>
-          </div>
-          <div className="route-grid">
-            {(matches.length ? matches : routes).map((r) => (
-              <a href={r.href} key={r.href}>
-                <strong>{r.title}</strong>
-                <span>{r.description}</span>
-                <code>{r.href}</code>
-              </a>
-            ))}
-          </div>
-        </section>
+      {t(
+        (searched || normalized) && (
+          <section id="route-results" className="search-results" aria-live="polite">
+            <div className="results-heading">
+              <h2>
+                {t(
+                  matches.length
+                    ? 'A few places that do exist'
+                    : 'No matching file. These places are still open.',
+                )}
+              </h2>
+              <button
+                onClick={() => {
+                  setQuery('');
+                  setSearched(false);
+                  search.current?.focus();
+                }}
+                aria-label={t('Clear search')}
+              >
+                {t('Clear')}
+              </button>
+            </div>
+            <div className="route-grid">
+              {t(
+                (matches.length ? matches : routes).map((r) => (
+                  <a href={r.href} key={r.href}>
+                    <strong>{t(r.title)}</strong>
+                    <span>{t(r.description)}</span>
+                    <code>{t(r.href)}</code>
+                  </a>
+                )),
+              )}
+            </div>
+          </section>
+        ),
       )}
-      {!home && (
-        <div className="case-line">
-          <span>
-            YOUR MISSING ADDRESS <code>{path}</code>
-          </span>
-          <a href={guess.href}>
-            Perhaps you meant {guess.href === '/' ? 'the front desk' : guess.href}?
-          </a>
-        </div>
+      {t(
+        !home && (
+          <div className="case-line">
+            <span>
+              {t('YOUR MISSING ADDRESS')}
+              <code>{t(path)}</code>
+            </span>
+            <a href={guess.href}>
+              {t('Perhaps you meant')} {t(guess.href === '/' ? 'the front desk' : guess.href)}
+              {t('?')}
+            </a>
+          </div>
+        ),
       )}
     </>
   );

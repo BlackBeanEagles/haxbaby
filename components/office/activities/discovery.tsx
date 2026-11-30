@@ -1,3 +1,5 @@
+'use client';
+import { useTranslation } from '@/lib/office/locale';
 import { SockMatch } from './sock-match';
 import { GrowSomeday } from './grow-someday';
 import { PipLetter } from './pip-letter';
@@ -7,6 +9,7 @@ interface Props {
   done: boolean;
 }
 export function Discovery({ index, ...props }: Props) {
+  const { t } = useTranslation();
   switch (index) {
     case 0:
       return <SockMatch {...props} />;

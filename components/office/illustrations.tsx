@@ -1,7 +1,8 @@
 'use client';
+import { useTranslation } from '@/lib/office/locale';
 import { useId } from 'react';
-
 export function Sock({ pattern = 'stripe' }: { pattern?: string }) {
+  const { t } = useTranslation();
   const clip = useId();
   return (
     <svg viewBox="0 0 120 130" aria-hidden="true" className="sock-drawing">
@@ -17,63 +18,71 @@ export function Sock({ pattern = 'stripe' }: { pattern?: string }) {
         strokeWidth="3"
       />
       <g clipPath={'url(#' + clip + ')'} stroke="#243c47" fill="#243c47" opacity=".75">
-        {pattern === 'stripe' ? (
-          <>
-            <path d="M40 36h65M40 52h65M33 76l26 37M17 89l13 28" strokeWidth="5" />
-          </>
-        ) : pattern === 'spot' ? (
-          <>
-            {[0, 1, 2, 3, 4, 5].map((i) => (
-              <circle
-                key={i}
-                cx={i < 3 ? 65 : 43 + i * 5}
-                cy={i < 3 ? 33 + i * 18 : 35 + i * 10}
-                r="4"
-              />
-            ))}
-          </>
-        ) : (
-          <>
-            <path d="m71 35 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" />
-            <path d="m40 89 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" />
-          </>
+        {t(
+          pattern === 'stripe' ? (
+            <>
+              <path d="M40 36h65M40 52h65M33 76l26 37M17 89l13 28" strokeWidth="5" />
+            </>
+          ) : pattern === 'spot' ? (
+            <>
+              {t(
+                [0, 1, 2, 3, 4, 5].map((i) => (
+                  <circle
+                    key={i}
+                    cx={i < 3 ? 65 : 43 + i * 5}
+                    cy={i < 3 ? 33 + i * 18 : 35 + i * 10}
+                    r="4"
+                  />
+                )),
+              )}
+            </>
+          ) : (
+            <>
+              <path d="m71 35 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" />
+              <path d="m40 89 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" />
+            </>
+          ),
         )}
       </g>
       <path d="M52 24h39" stroke="#243c47" strokeWidth="3" />
     </svg>
   );
 }
-
 export function Plant({ stage = 3 }: { stage?: number }) {
+  const { t } = useTranslation();
   return (
     <svg viewBox="0 0 160 150" aria-hidden="true" className={'plant-drawing growth-' + stage}>
       <ellipse cx="80" cy="137" rx="45" ry="6" fill="#ded7b8" />
       <path d="M53 98h54l-8 36H61Z" fill="#dc9d79" stroke="#243c47" strokeWidth="2.5" />
       <path d="M49 97h62v11H49Z" fill="#eac494" stroke="#243c47" strokeWidth="2.5" />
-      {stage === 0 ? (
-        <ellipse cx="80" cy="91" rx="7" ry="4" fill="#665143" />
-      ) : (
-        <g className="plant-stem" stroke="#304a43" strokeWidth="2.5" strokeLinejoin="round">
-          <path d={stage === 1 ? 'M80 99V75' : 'M80 99V43'} fill="none" />
-          <path d="M80 84Q55 84 58 65 78 63 80 84Z" fill="#9fb69a" />
-          {stage >= 2 && <path d="M80 68Q107 65 104 46 81 48 80 68Z" fill="#789a79" />}
-          {stage >= 3 && (
-            <g className="plant-flower" fill="#d7907e">
-              <circle cx="80" cy="32" r="12" />
-              <circle cx="67" cy="40" r="12" />
-              <circle cx="93" cy="40" r="12" />
-              <circle cx="73" cy="53" r="12" />
-              <circle cx="87" cy="53" r="12" />
-              <circle cx="80" cy="42" r="8" fill="#f0d58e" />
-            </g>
-          )}
-        </g>
+      {t(
+        stage === 0 ? (
+          <ellipse cx="80" cy="91" rx="7" ry="4" fill="#665143" />
+        ) : (
+          <g className="plant-stem" stroke="#304a43" strokeWidth="2.5" strokeLinejoin="round">
+            <path d={stage === 1 ? 'M80 99V75' : 'M80 99V43'} fill="none" />
+            <path d="M80 84Q55 84 58 65 78 63 80 84Z" fill="#9fb69a" />
+            {t(stage >= 2 && <path d="M80 68Q107 65 104 46 81 48 80 68Z" fill="#789a79" />)}
+            {t(
+              stage >= 3 && (
+                <g className="plant-flower" fill="#d7907e">
+                  <circle cx="80" cy="32" r="12" />
+                  <circle cx="67" cy="40" r="12" />
+                  <circle cx="93" cy="40" r="12" />
+                  <circle cx="73" cy="53" r="12" />
+                  <circle cx="87" cy="53" r="12" />
+                  <circle cx="80" cy="42" r="8" fill="#f0d58e" />
+                </g>
+              ),
+            )}
+          </g>
+        ),
       )}
     </svg>
   );
 }
-
 export function Envelope({ open = false }: { open?: boolean }) {
+  const { t } = useTranslation();
   return (
     <svg
       viewBox="0 0 180 135"
@@ -102,7 +111,7 @@ export function Envelope({ open = false }: { open?: boolean }) {
         stroke="#243c47"
         strokeWidth="2"
       />
-      {!open && <path d="m22 44 68 48 68-48Z" fill="#f7dfb0" stroke="#243c47" strokeWidth="2" />}
+      {t(!open && <path d="m22 44 68 48 68-48Z" fill="#f7dfb0" stroke="#243c47" strokeWidth="2" />)}
     </svg>
   );
 }

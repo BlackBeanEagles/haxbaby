@@ -1,7 +1,9 @@
 'use client';
+import { useTranslation } from '@/lib/office/locale';
 import { useRef } from 'react';
 import { files } from '@/lib/office/content';
 export function LittleStar({ className = '' }: { className?: string }) {
+  const { t } = useTranslation();
   return (
     <svg className={className} viewBox="0 0 40 40" fill="none" aria-hidden="true">
       <path d="M20 1 24 15 39 20 24 24 20 39 15 24 1 20 15 15Z" fill="currentColor" />
@@ -19,6 +21,7 @@ export function OfficeDrawing({
   found: number[];
   speech: string;
 }) {
+  const { t } = useTranslation();
   const art = useRef<HTMLDivElement>(null);
   return (
     <div
@@ -34,9 +37,9 @@ export function OfficeDrawing({
       }}
     >
       <div className="orbit-note">
-        please mind the
+        {t('please mind the')}
         <br />
-        <span>occasional ghost.</span>
+        <span>{t('occasional ghost.')}</span>
         <svg viewBox="0 0 80 50" aria-hidden="true">
           <path
             d="M5 5Q74-2 50 40m-6-11 6 13 12-6"
@@ -50,7 +53,9 @@ export function OfficeDrawing({
         className="scene"
         viewBox="0 0 640 540"
         role="img"
-        aria-label="A friendly ghost archivist beside a blue filing cabinet filled with lost things"
+        aria-label={t(
+          'A friendly ghost archivist beside a blue filing cabinet filled with lost things',
+        )}
       >
         <defs>
           <pattern
@@ -114,13 +119,13 @@ export function OfficeDrawing({
         </g>
         <g fill="#203a49" fontFamily="monospace" fontSize="12" textAnchor="middle">
           <text x="358" y="239">
-            ODD SOCKS
+            {t('ODD SOCKS')}
           </text>
           <text x="358" y="332">
-            SOMEDAYS
+            {t('SOMEDAYS')}
           </text>
           <text x="358" y="425">
-            LOST PAGES
+            {t('LOST PAGES')}
           </text>
         </g>
         <g fill="#ce7159">
@@ -134,28 +139,30 @@ export function OfficeDrawing({
         </g>
       </svg>
       <div className="pip-speech" role="status" key={speech}>
-        {speech}
+        {t(speech)}
       </div>
-      <div className="drawer-targets" aria-label="Investigate the filing cabinet">
-        {files.map((f, i) => (
-          <button
-            className={'drawer-target drawer-' + i + (found.includes(i) ? ' drawer-found' : '')}
-            key={f.name}
-            onClick={() => onOpen(i)}
-            aria-label={'Open drawer: ' + f.name}
-            title={'Open ' + f.name}
-          >
-            <span>{found.includes(i) ? 'Filed as found' : 'Open ' + f.name}</span>
-            {found.includes(i) && <b aria-hidden="true">✓</b>}
-          </button>
-        ))}
-        <button className="pip-target" onClick={onPip} aria-label="Say hello to Pip">
-          <span>Say hello to Pip</span>
+      <div className="drawer-targets" aria-label={t('Investigate the filing cabinet')}>
+        {t(
+          files.map((f, i) => (
+            <button
+              className={'drawer-target drawer-' + i + (found.includes(i) ? ' drawer-found' : '')}
+              key={f.name}
+              onClick={() => onOpen(i)}
+              aria-label={t('Open drawer: ' + f.name)}
+              title={t('Open ' + f.name)}
+            >
+              <span>{t(found.includes(i) ? 'Filed as found' : 'Open ' + f.name)}</span>
+              {t(found.includes(i) && <b aria-hidden="true">{t('\u2713')}</b>)}
+            </button>
+          )),
+        )}
+        <button className="pip-target" onClick={onPip} aria-label={t('Say hello to Pip')}>
+          <span>{t('Say hello to Pip')}</span>
         </button>
       </div>
       <div className="art-caption">
-        <button onClick={onPip}>Meet Pip. Keeper of misplaced things.</button>
-        <span>Click a drawer. Find a little wonder.</span>
+        <button onClick={onPip}>{t('Meet Pip. Keeper of misplaced things.')}</button>
+        <span>{t('Click a drawer. Find a little wonder.')}</span>
       </div>
     </div>
   );

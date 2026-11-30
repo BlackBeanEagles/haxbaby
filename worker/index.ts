@@ -1,9 +1,11 @@
 import handler from "vinext/server/fetch-handler";
+import {handleGuestbook} from '../lib/office/guestbook';
 import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 
 const worker = {
   fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
+    if(new URL(request.url).pathname==='/api/guestbook')return handleGuestbook(request,env).catch(()=>Response.json({error:'The guestbook is taking a short break. Please try again later.'},{status:503,headers:{'Cache-Control':'no-store'}}));
     let binding = ctx.props?.CONNECTORS;
     // Local preview emulates the same request-scoped capability. This branch and
     // the auxiliary service binding are absent from production builds.

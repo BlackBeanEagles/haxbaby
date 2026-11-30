@@ -4,6 +4,29 @@ A Cute-world entry for haX.baby's 404 Hackathon, built on 29 November 2026 after
 
 The internet's misplaced things are filed by Pip, a ghost archivist with a soft spot for lost humans. A missing page becomes a warm filing office: reunite a striped sock, grow a someday, and open a letter from Pip. Stamp all three discoveries to earn an illustrated SVG visitor receipt. Progress and personal notes stay in the current browser. Home and search are always available without playing.
 
+## The full detour
+
+- **URL detective:** broken paths create deterministic case numbers, recovered words, and themed clues.
+- **Postcard booth:** choose Pip’s hat and scene, write up to 120 characters, and download an SVG generated entirely in the browser. Messages are XML escaped.
+- **Fourth drawer:** three collected stamps unlock Pip’s hidden room and an interactive light.
+- **Shared guestbook:** D1 stores notes as pending. Only approved notes are returned publicly. The office keeper reviews at /guestbook-review. New submissions are capped at three per sender per day; raw IP addresses and account IDs are not stored. Guestbook messages remain in their original language.
+- **Languages:** the selector switches English, Hindi, and Spanish navigation, stories, and activity instructions and remembers the preference on the device. The receipt artwork retains its original English lettering.
+- **Offline office:** visitors explicitly save the office, three known pages, and build assets on their device. Network failures at unknown routes return the cached lost page with status 404. APIs, authentication routes, and the review queue are never cached. Guestbook submission needs connectivity.
+
+### Guestbook setup
+
+The hosting manifest binds D1 as DB. The bounded schema-only migration is in drizzle/0000_guestbook.sql; Sites applies it during publication. The GUESTBOOK_MODERATOR_ID runtime secret must match the keeper’s platform-authenticated account ID. Never put that value in browser code. A local test uses the literal value local-reviewer.
+
+Build, then apply the local migration once:
+
+```sh
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_guestbook.sql
+npm start -- --var GUESTBOOK_MODERATOR_ID:local-reviewer
+node scripts/verify-guestbook.mjs
+```
+
+The verification script refuses remote hosts and creates sample notes only in the local database. Anonymous visitors cannot review the queue. Pending notes require manual approval; link/contact validation is an additional filter, not a claim of automatic content moderation.
+
 ## Development
 
 The project separates the visitor journey from the reusable UI, browser state, and route logic.
@@ -32,7 +55,7 @@ npm run format:check
 npm run build
 ```
 
-With the production preview running, use `npm run verify:routes -- http://127.0.0.1:8787` to check GET and HEAD document responses. Use `npm run format` before committing. The tests cover URL typos, unrelated and malformed paths, search fallback, and corrupt saved progress.
+With the production preview running, use `npm run verify:routes -- http://127.0.0.1:8787` to check GET and HEAD document responses. Use `npm run format` before committing. The tests cover URL typos, malformed storage, deterministic cases, XML escaping, moderation authorization, translated instructions, and offline 404/cache exclusions.
 
 ## Routes and HTTP status
 
