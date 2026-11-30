@@ -1,0 +1,39 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "routes": [
+    {
+      "src": "/api/guestbook",
+      "dest": "https://department-of-lost-pages-hr.meshedfig4.chatgpt.site/api/guestbook",
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": { "key": "origin" },
+          "args": "https://department-of-lost-pages-hr.meshedfig4.chatgpt.site"
+        },
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": { "key": "x-office-proxy-secret" },
+          "args": "$OFFICE_PROXY_SECRET",
+          "env": ["OFFICE_PROXY_SECRET"]
+        }
+      ]
+    },
+    {
+      "src": "/guestbook-review/?",
+      "status": 307,
+      "headers": {
+        "Location": "https://department-of-lost-pages-hr.meshedfig4.chatgpt.site/guestbook-review"
+      }
+    },
+    {
+      "src": "/(.*)",
+      "dest": "https://department-of-lost-pages-hr.meshedfig4.chatgpt.site/$1"
+    }
+  ]
+}

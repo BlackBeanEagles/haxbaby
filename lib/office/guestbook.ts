@@ -16,7 +16,7 @@ const json = (body: unknown, status = 200) =>
   });
 export async function handleGuestbook(
   request: Request,
-  env: { DB?: D1Database; GUESTBOOK_MODERATOR_ID?: string },
+  env: { DB?: D1Database; GUESTBOOK_MODERATOR_ID?: string; OFFICE_PROXY_SECRET?: string },
 ) {
   const url = new URL(request.url);
   if (!env.DB)
@@ -78,7 +78,7 @@ export async function handleGuestbook(
   if (!message)
     return json({ error: 'Use 3–180 characters, without links, contact details, or markup.' }, 400);
   const day = new Date().toISOString().slice(0, 10);
-  const sender = identity || request.headers.get('CF-Connecting-IP') || 'anonymous';
+  const sender = identity || (await guestbookSender(request, env.OFFICE_PROXY_SECRET));
   const digest = await crypto.subtle.digest(
     'SHA-256',
     new TextEncoder().encode(`${url.hostname}:${day}:${sender}`),
@@ -98,4 +98,21 @@ export async function handleGuestbook(
     },
     202,
   );
+}
+
+/** Only an authenticated gateway may supply the original visitor's address. */
+export async function guestbookSender(request: Request, secret?: string): Promise<string> {
+  const provided = request.headers.get('x-office-proxy-secret');
+  if (secret && provided && provided.length <= 256) {
+    const digest = async (value: string) =>
+      new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)));
+    const [expected, actual] = await Promise.all([digest(secret), digest(provided)]);
+    let difference = 0;
+    for (let i = 0; i < expected.length; i++) difference |= expected[i] ^ actual[i];
+    if (difference === 0) {
+      const client = request.headers.get('x-real-ip')?.trim();
+      if (client && client.length <= 64 && /^[\da-f:.]+$/i.test(client)) return client;
+    }
+  }
+  return request.headers.get('CF-Connecting-IP') || 'anonymous';
 }

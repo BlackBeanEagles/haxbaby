@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { createCaseFile } from '../lib/office/case-file.ts';
 import { createPostcard } from '../lib/office/postcard.ts';
-import { validateNote, handleGuestbook } from '../lib/office/guestbook.ts';
+import { validateNote, handleGuestbook, guestbookSender } from '../lib/office/guestbook.ts';
 import { translations } from '../lib/office/translations.ts';
 test('case files are deterministic, bounded and react to URL words', () => {
   assert.deepEqual(createCaseFile('/moon/music'), createCaseFile('/moon/music'));
@@ -62,6 +62,23 @@ test('review is authorized on the server and cross-origin writes are rejected', 
       )
     ).status,
     403,
+  );
+});
+test('gateway visitor addresses require the server secret and a bounded address', async () => {
+  const request = (secret: string, client = '192.0.2.8') =>
+    new Request('https://office.test/api/guestbook', {
+      headers: {
+        'CF-Connecting-IP': '192.0.2.1',
+        'x-real-ip': client,
+        'x-office-proxy-secret': secret,
+      },
+    });
+  assert.equal(await guestbookSender(request('correct'), 'correct'), '192.0.2.8');
+  assert.equal(await guestbookSender(request('forged'), 'correct'), '192.0.2.1');
+  assert.equal(await guestbookSender(request('correct')), '192.0.2.1');
+  assert.equal(
+    await guestbookSender(request('correct', 'arbitrary visitor'), 'correct'),
+    '192.0.2.1',
   );
 });
 test('Hindi and Spanish cover primary navigation and all activity instructions', () => {
