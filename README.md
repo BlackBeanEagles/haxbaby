@@ -4,7 +4,7 @@
 
 A small, interactive world built for the **Cute** track of haX.baby’s 404 Hackathon. Created by [Hridya Jain · BlackBeanEagles](https://github.com/BlackBeanEagles), starting after kickoff on 29 November 2026.
 
-[Enter the office](https://department-of-lost-pages-hr.meshedfig4.chatgpt.site/) · [Take a wrong turn](https://department-of-lost-pages-hr.meshedfig4.chatgpt.site/this-page-does-not-exist) · [Explore the source](https://github.com/BlackBeanEagles/haxbaby)
+[Enter the office](https://haxbaby-five.vercel.app/) · [Take a wrong turn](https://haxbaby-five.vercel.app/this-page-does-not-exist) · [Explore the source](https://github.com/BlackBeanEagles/haxbaby)
 
 ## You were looking for a page
 
@@ -151,11 +151,11 @@ Offline saving is explicit. The cache contains the office shell, three known pag
 <details>
 <summary>Publish a Vercel address while keeping the existing application backend</summary>
 
-Import this repository into Vercel and set the root directory to `deployment/vercel`. The gateway uses Vercel's external routing to serve the existing application at a `vercel.app` address, preserving paths, query strings, document status codes, and assets. It retains the Sites backend and its D1 data; this is not a standalone Vercel port.
+The public entry point is [haxbaby-five.vercel.app](https://haxbaby-five.vercel.app/). Its configuration lives in `deployment/vercel`. The gateway uses Vercel's external routing to serve the existing application, preserving paths, query strings, document status codes, and assets. It retains the Sites backend and its D1 data; this is not a standalone Vercel port.
 
 Set the same random `OFFICE_PROXY_SECRET` in the Vercel project and the Sites backend's server environment. It authenticates the gateway's visitor-address header so guestbook rate limits remain per visitor. Keep the secret out of source control. Guestbook requests retain JSON validation and pending review. The keeper review route opens the original host for platform sign-in.
 
-Vercel uses the checked-in `vercel.json` without a framework build. After publishing, run `npm run verify:routes -- https://YOUR-PROJECT.vercel.app` to check the home route and shallow and nested missing routes.
+Vercel uses the checked-in `vercel.json` without a framework build. To deploy this gateway from the CLI, sign in to Vercel and run `vercel deploy deployment/vercel --prod --project haxbaby --scope blackbeaneagles-projects` from the repository root. For a Git integration, import the repository with `deployment/vercel` as the project root. After publishing, run `npm run verify:routes -- https://haxbaby-five.vercel.app` to check the home route and shallow and nested missing routes.
 
 </details>
 
