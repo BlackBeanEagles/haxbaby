@@ -1,52 +1,105 @@
 # The Department of Lost Pages
 
-A Cute-world entry for haX.baby's 404 Hackathon, built on 29 November 2026 after kickoff.
+**Every lost page deserves a way home.**
 
-The internet's misplaced things are filed by Pip, a ghost archivist with a soft spot for lost humans. A missing page becomes a warm filing office: reunite a striped sock, grow a someday, and open a letter from Pip. Stamp all three discoveries to earn an illustrated SVG visitor receipt. Progress and personal notes stay in the current browser. Home and search are always available without playing.
+A small, interactive world built for the **Cute** track of haX.baby’s 404 Hackathon. Created by [Hridya Jain · BlackBeanEagles](https://github.com/BlackBeanEagles), starting after kickoff on 29 November 2026.
 
-## The full detour
+[Enter the office](https://department-of-lost-pages-hr.meshedfig4.chatgpt.site/) · [Take a wrong turn](https://department-of-lost-pages-hr.meshedfig4.chatgpt.site/this-page-does-not-exist) · [Explore the source](https://github.com/BlackBeanEagles/haxbaby)
 
-- **URL detective:** broken paths create deterministic case numbers, recovered words, and themed clues.
-- **Postcard booth:** choose Pip’s hat and scene, write up to 120 characters, and download an SVG generated entirely in the browser. Messages are XML escaped.
-- **Fourth drawer:** three collected stamps unlock Pip’s hidden room and an interactive light.
-- **Shared guestbook:** D1 stores notes as pending. Only approved notes are returned publicly. The office keeper reviews at /guestbook-review. New submissions are capped at three per sender per day; raw IP addresses and account IDs are not stored. Guestbook messages remain in their original language.
-- **Languages:** the selector switches English, Hindi, and Spanish navigation, stories, and activity instructions and remembers the preference on the device. The receipt artwork retains its original English lettering.
-- **Offline office:** visitors explicitly save the office, three known pages, and build assets on their device. Network failures at unknown routes return the cached lost page with status 404. APIs, authentication routes, and the review queue are never cached. Guestbook submission needs connectivity.
+## You were looking for a page
 
-### Guestbook setup
+Maybe the link was old. Maybe a letter wandered out of the address. Whatever happened, the page you wanted is gone.
 
-The hosting manifest binds D1 as DB. The bounded schema-only migration is in drizzle/0000_guestbook.sql; Sites applies it during publication. The GUESTBOOK_MODERATOR_ID runtime secret must match the keeper’s platform-authenticated account ID. Never put that value in browser code. A local test uses the literal value local-reviewer.
+But someone has left a light on.
 
-Build, then apply the local migration once:
+At the end of this particular wrong turn is a tiny filing office. There is a cabinet full of misplaced things, some unfinished business, and a ghost who looks very pleased to have company.
+
+> “Oh! A person. I mostly get socks.”
+>
+> — Pip, archivist of the internet’s misplaced things
+
+Welcome to **The Department of Lost Pages**. Your page might be missing. Your visit still counts.
+
+## Three drawers. A very small adventure
+
+Pip has a few files that need attention. Nothing urgent. The internet can wait.
+
+### 01 · A very important sock
+
+One striped sock has arrived without its other half. Find its match and give a small, ordinary thing a happy ending. Your first stamp goes on the record: **a pair reunited**.
+
+### 02 · A perfectly good someday
+
+Someone left a “someday” behind while waiting for the right moment. It needs sunlight, water, and a little encouragement. Help it grow into a beginning. Another stamp: **a someday grown**.
+
+### 03 · Your missing page
+
+Pip has checked the drawers. The page really isn’t here.
+
+There is a letter for you, though.
+
+> “You are here. That counts.”
+
+Collect all three stamps and the department issues an illustrated visitor receipt for **one (1) found human**. Download it as an SVG, keep it, or start another detour.
+
+<details>
+<summary>And the fourth drawer? A small spoiler lives here.</summary>
+
+After all three stamps, a hidden drawer opens. It holds Pip’s own story: before becoming the keeper of lost things, Pip was lost too. Someone left a light on and a note that said “you belong here.” Now Pip keeps that welcome going for whoever arrives next. There is a light you can interact with, too.
+
+</details>
+
+## The office grew around the story
+
+Once there was a place for lost things, it needed a few ways to make each visit feel personal:
+
+- **A case file for your wrong turn.** The URL detective turns a broken address into a repeatable case number, recovered words, and clues. Moon, garden, and music paths have their own little discoveries.
+- **A postcard to take away.** Pick Pip’s hat, choose an office, garden, or night scene, and write a message. The browser makes a downloadable SVG postcard; the message stays on your device.
+- **A kind word for the next visitor.** Leave a note in the shared guestbook. The keeper reviews each submission before it appears publicly.
+- **A welcome in three languages.** English, Hindi, and Spanish cover navigation, stories, and activity instructions. The office remembers your choice; receipt artwork keeps its original English lettering.
+- **A light that stays on offline.** Choose to save the office on your device, then return to the activities without a connection. The shared guestbook needs the internet.
+
+Pip also follows your pointer with curious eyes, reacts to a click, and has a few things to say about the filing system. Optional synthesized chimes start switched off.
+
+## Why build a whole world inside a 404?
+
+A broken link interrupts someone who was trying to get somewhere. This project gives that moment a little care: a clear way home, a search box, and a few minutes of curiosity if they want to stay.
+
+The **Home** link and local search are always available. Nobody has to solve a puzzle to leave. Underneath the story, a missing route returns a real **HTTP 404**.
+
+The illustrations are original SVGs, the type uses system fonts, and the sound is generated in the browser. Labelled controls, keyboard navigation, modal focus handling, visible focus indicators, a skip link, reduced-motion support, and a layout tested at 360px make the office easier to explore.
+
+## Open the workshop
+
+Requires **Node.js 22.13 or later**.
 
 ```sh
-node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_guestbook.sql
-npm start -- --var GUESTBOOK_MODERATOR_ID:local-reviewer
-node scripts/verify-guestbook.mjs
+npm ci
+npm run dev
 ```
 
-The verification script refuses remote hosts and creates sample notes only in the local database. Anonymous visitors cannot review the queue. Pending notes require manual approval; link/contact validation is an additional filter, not a claim of automatic content moderation.
+Open the local URL printed by Vite. For a production preview, run `npm run build`, then `npm start`.
 
-## Development
+Built with **React, Vinext, Vite, Cloudflare Workers, and D1**, using the supplied OpenAI Sites starter.
 
-The project separates the visitor journey from the reusable UI, browser state, and route logic.
+<details>
+<summary>Find your way around the codebase</summary>
 
-- `app/` — home, archive, about, and the framework 404 entry point.
-- `components/office/` — page sections, dialog, receipt, original SVG illustrations, and three activities.
-- `hooks/` — optional audio and browser-local progress/notes.
-- `lib/office/` — shared content, route matching, and saved-progress validation.
+- `app/` — front desk, archive, about, and the framework 404 entry point.
+- `components/office/` — page sections, dialogs, receipt, original SVG art, and activities.
+- `hooks/` — optional audio and browser-local progress and personal notes.
+- `lib/office/` — stories, translations, routes, progress validation, case files, postcards, and guestbook logic.
 - `styles/` — office layout, discovery controls, and motion preferences.
-- `tests/` — route matching and malformed-storage regression tests.
-- `public/` — original favicon and downloadable visitor receipt.
-- `scripts/`, `worker/`, and the remaining connector utilities — the supplied Sites build and hosting integration.
+- `tests/` — route, storage, interaction-helper, and moderation regression tests.
+- `public/` — favicon, receipt, and offline assets.
+- `scripts/`, `worker/`, and connector utilities — build, verification, and Sites hosting integration.
 
-Change stories and destination links in `lib/office/content.ts`. Each mini activity has its own component in `components/office/activities/`.
+Edit stories and destination links in `lib/office/content.ts`. Each mini activity has its own component in `components/office/activities/`.
 
-## Run
+</details>
 
-Requires Node 22.13 or later. Run `npm ci`, then `npm run dev`. Open the local URL printed by Vite. For production: `npm run build`, then `npm start`.
-
-## Checks
+<details>
+<summary>Run the checks and verify real 404 responses</summary>
 
 ```sh
 npm run typecheck
@@ -55,32 +108,54 @@ npm run format:check
 npm run build
 ```
 
-With the production preview running, use `npm run verify:routes -- http://127.0.0.1:8787` to check GET and HEAD document responses. Use `npm run format` before committing. The tests cover URL typos, malformed storage, deterministic cases, XML escaping, moderation authorization, translated instructions, and offline 404/cache exclusions.
+With the production preview running:
 
-## Routes and HTTP status
+```sh
+npm run verify:routes -- http://127.0.0.1:8787
+```
 
-- `/` — front desk, HTTP 200.
-- `/archive` — lost property stories, HTTP 200.
-- `/about` — project and AI disclosure, HTTP 200.
-- Any unknown route, including `/ghost` and `/deep/lost/page`, renders `app/not-found.tsx` with HTTP 404. There is no wildcard route or redirect to a fake 404 page.
-- `/favicon.svg` — original vector icon, HTTP 200.
+The route check verifies GET and HEAD document responses. `/`, `/archive`, and `/about` return 200. Unknown routes such as `/ghost` and `/deep/lost/page` render `app/not-found.tsx` with status 404.
 
-Verify the deployed host with both `curl -I https://YOUR_HOST/ghost` and `curl -I https://YOUR_HOST/deep/lost/page`. Both must report 404. Also test GET document responses. An authenticated private preview is not a public submission URL.
+Tests cover URL typos, malformed storage, deterministic cases, SVG message escaping, moderation authorization, translated instructions, and offline 404/cache exclusions. Use `npm run format` before committing.
 
-## Interaction and accessibility
+</details>
 
-All three illustrated drawers are labelled buttons. Tab to them, press Enter or Space, and stamp a find. Native modal dialog semantics contain keyboard focus; Escape closes the file. Home does not depend on browsing history. Search covers the three real site routes. A character-distance heuristic suggests a real route from a broken URL. Textareas are capped at 180 characters, rendered as text, and notes remain in localStorage on the current browser. Session-only return greetings do not track visitors across devices. The visitor receipt offers “Start another detour” to replay the collection without deleting a personal note. Storage failures leave the activities usable and display a clear notice.
+<details>
+<summary>Set up the guestbook and understand stored data</summary>
 
-Pip reacts when clicked, gently floats, and follows the pointer with its eyes. The sound toggle opts into short synthesized chimes; sound starts off. Press / to focus live local search. All interaction starts silent. The site uses system fonts and original inline SVG artwork, with no external image or audio downloads. Focus indicators, visible labels, a skip link, responsive 360px layout, and reduced-motion support are included.
+The hosting manifest binds D1 as `DB`. Sites applies the schema migration in `drizzle/0000_guestbook.sql` during publication. Set the server-side `GUESTBOOK_MODERATOR_ID` runtime secret to the keeper’s platform-authenticated account ID; keep it out of browser code. The local test identity is the literal value `local-reviewer`.
 
-## Stack and credits
+After building, apply the local migration once and start the preview:
 
-React, Vinext, Vite, Cloudflare Workers and the supplied OpenAI Sites starter. Their upstream licences apply. All story text, original SVG art, and application styling were created for this project. No stock imagery, third-party fonts, or audio assets.
+```sh
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_guestbook.sql
+npm start -- --var GUESTBOOK_MODERATOR_ID:local-reviewer
+```
 
-AI disclosure: OpenAI Codex assisted with concept development, writing, SVG illustration, code, documentation, and verification. Include this disclosure in the hackathon submission.
+In a second terminal:
 
-## Submission story
+```sh
+node scripts/verify-guestbook.mjs
+```
 
-World: Cute. Instead of treating 404 as a failure, we built a tiny department that gives lost things a place to belong. Pip cannot recover every missing page, but can always recover the visitor. The filing cabinet hides three small stories; the final drawer issues a found-human receipt. The primary exit and local route search stay outside the discovery so nobody has to solve a puzzle to leave.
+The verification script refuses remote hosts and creates sample notes only in the local database. Review pending submissions at `/guestbook-review` using the keeper’s authenticated account. Anonymous visitors cannot review the queue.
 
-Before submitting, make the deployment publicly reachable, publish this source in your own public repository, and use a broken route on that same public host as the demonstration URL. The Sites source repository is managed storage and is not automatically a public GitHub repository.
+Only approved notes appear publicly. Submissions are limited to three per sender per day using a daily hash; raw IP addresses and account IDs are not stored in guestbook records. Link/contact validation supplements manual review. Guestbook messages stay in their original language.
+
+Personal notes and collection progress stay in the current browser. Postcard messages are limited to 120 characters and XML escaped before SVG export. Storage failures leave the activities usable and show a notice.
+
+Offline saving is explicit. The cache contains the office shell, three known pages, and build assets. Unknown offline navigation returns the cached lost page with status 404. APIs, authentication routes, and the review queue are excluded from caching.
+
+</details>
+
+## The people and tools behind the desk
+
+**Project author:** [Hridya Jain · BlackBeanEagles](https://github.com/BlackBeanEagles).
+
+The story text, SVG artwork, and application styling were created for this project. There are no stock images, third-party font downloads, or recorded audio assets. Frameworks and the supplied Sites starter retain their upstream licences.
+
+**AI disclosure:** OpenAI Codex assisted with concept development, writing, SVG illustration, code, documentation, and verification. This disclosure also belongs in the hackathon submission.
+
+---
+
+_Pip is still looking for the stapler. If you find it, please return it to the front desk._
